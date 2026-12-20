@@ -2,8 +2,8 @@
 ; module: MatrixMultiplyTiledKernel  [intptr: i64]
 
 %struct.0 = type { i64, i32 }
-%struct.1 = type { i64, i64 }
 %view.float = view float
+%struct.1 = type { i64, i64 }
 %struct.2 = type { %view.float, i64, i64, i32 }
 
 @g0 = internal global float zeroinitializer ; shared
@@ -47,71 +47,73 @@ entry:
   %33 = extractvalue %struct.2 %p1, 0
   %34 = extractvalue %struct.2 %p1, 3
   %35 = call %view.float @ilgpu.view.new(ptr @g0, i64 4)
-  %36 = shl i32 %21, 1
-  %37 = add i32 %9, %36
-  %38 = getelementptr float, ptr %35, i32 %37
-  %39 = extractvalue %struct.2 %p2, 0
-  %40 = extractvalue %struct.2 %p2, 3
-  %41 = mul i32 %22, %40
-  %42 = call %view.float @ilgpu.view.new(ptr @g1, i64 4)
-  %43 = shl i32 %21, 1
-  %44 = add i32 %9, %43
-  %45 = getelementptr float, ptr %42, i32 %44
-  %46 = getelementptr float, ptr %35, i32 %9
-  %47 = shl i32 %21, 1
-  %48 = getelementptr float, ptr %42, i32 %47
-  %49 = add i32 %9, 2
-  %50 = getelementptr float, ptr %35, i32 %49
-  %51 = shl i32 %21, 1
-  %52 = add i32 %51, 1
-  %53 = getelementptr float, ptr %42, i32 %52
+  %36 = bitcast %view.float %35 to %view.float
+  %37 = shl i32 %21, 1
+  %38 = add i32 %9, %37
+  %39 = getelementptr float, ptr %36, i32 %38
+  %40 = extractvalue %struct.2 %p2, 0
+  %41 = extractvalue %struct.2 %p2, 3
+  %42 = mul i32 %22, %41
+  %43 = call %view.float @ilgpu.view.new(ptr @g1, i64 4)
+  %44 = bitcast %view.float %43 to %view.float
+  %45 = shl i32 %21, 1
+  %46 = add i32 %9, %45
+  %47 = getelementptr float, ptr %44, i32 %46
+  %48 = getelementptr float, ptr %35, i32 %9
+  %49 = shl i32 %21, 1
+  %50 = getelementptr float, ptr %43, i32 %49
+  %51 = add i32 %9, 2
+  %52 = getelementptr float, ptr %35, i32 %51
+  %53 = shl i32 %21, 1
+  %54 = add i32 %53, 1
+  %55 = getelementptr float, ptr %43, i32 %54
   br label %bb1
 
 bb1:
   br label %bb2
 
 bb2:
-  %54 = phi i32 [ 0, %bb1 ], [ %56, %bb7 ]
-  %55 = phi float [ 0.0, %bb1 ], [ %74, %bb7 ]
-  %56 = add i32 %54, 2
-  %57 = icmp slt i32 %54, %2
-  %58 = add i32 %21, %54
-  %59 = mul i32 %58, %34
-  %60 = add i32 %10, %59
-  %61 = getelementptr float, ptr %33, i32 %60
-  %62 = add i32 %9, %54
-  %63 = add i32 %62, %41
-  %64 = getelementptr float, ptr %39, i32 %63
-  br i1 %57, label %bb6, label %bb3
+  %56 = phi i32 [ 0, %bb1 ], [ %58, %bb7 ]
+  %57 = phi float [ 0.0, %bb1 ], [ %76, %bb7 ]
+  %58 = add i32 %56, 2
+  %59 = icmp slt i32 %56, %2
+  %60 = add i32 %21, %56
+  %61 = mul i32 %60, %34
+  %62 = add i32 %10, %61
+  %63 = getelementptr float, ptr %33, i32 %62
+  %64 = add i32 %9, %56
+  %65 = add i32 %64, %42
+  %66 = getelementptr float, ptr %40, i32 %65
+  br i1 %59, label %bb6, label %bb3
 
 bb3:
   br i1 %27, label %bb5, label %bb4
 
 bb4:
-  store float %55, ptr %32
+  store float %57, ptr %32
   br label %bb5
 
 bb5:
   ret void
 
 bb6:
-  %65 = load float, ptr %61
-  store float %65, ptr %38
-  %66 = load float, ptr %64
-  store float %66, ptr %45
+  %67 = load float, ptr %63
+  store float %67, ptr %39
+  %68 = load float, ptr %66
+  store float %68, ptr %47
   call void @ilgpu.barrier.group()
-  %67 = load float, ptr %46
-  %68 = load float, ptr %48
-  %69 = load float, ptr %50
-  %70 = fmul float %67, %68
-  %71 = fadd float %55, %70
+  %69 = load float, ptr %48
+  %70 = load float, ptr %50
+  %71 = load float, ptr %52
+  %72 = fmul float %69, %70
+  %73 = fadd float %57, %72
   br label %bb7
 
 bb7:
-  %72 = load float, ptr %53
+  %74 = load float, ptr %55
   call void @ilgpu.barrier.group()
-  %73 = fmul float %69, %72
-  %74 = fadd float %71, %73
+  %75 = fmul float %71, %74
+  %76 = fadd float %73, %75
   br label %bb2
 
 }

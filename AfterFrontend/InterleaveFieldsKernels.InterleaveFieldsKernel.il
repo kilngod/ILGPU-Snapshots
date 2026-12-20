@@ -110,12 +110,14 @@ bb1:
 
 define ptr<i32> @InlineArrayElementRef(ptr<%struct.0> %p0, i32 %p1) {
 entry:
-  %0 = bitcast ptr %p0 to ptr ; %struct.0 -> i32
-  %1 = getelementptr i32, ptr %0, i32 %p1
+  %0 = bitcast ptr %p0 to ptr ; %struct.0 -> i8
+  %1 = bitcast ptr %p0 to ptr ; %struct.0 -> i32
+  %2 = getelementptr i32, ptr %1, i32 %p1
   br label %bb1
 
 bb1:
-  ret ptr<i32> %1
+  %3 = load i8, ptr %0
+  ret ptr<i32> %2
 
 }
 
@@ -134,11 +136,13 @@ bb1:
 
 define ptr<i32> @InlineArrayFirstElementRef(ptr<%struct.0> %p0) {
 entry:
-  %0 = bitcast ptr %p0 to ptr ; %struct.0 -> i32
+  %0 = bitcast ptr %p0 to ptr ; %struct.0 -> i8
+  %1 = bitcast ptr %p0 to ptr ; %struct.0 -> i32
   br label %bb1
 
 bb1:
-  ret ptr<i32> %0
+  %2 = load i8, ptr %0
+  ret ptr<i32> %1
 
 }
 

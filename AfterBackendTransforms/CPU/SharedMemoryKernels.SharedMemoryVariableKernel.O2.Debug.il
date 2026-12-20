@@ -11,41 +11,42 @@ entry:
   %0 = call i32 @ilgpu.group.index()
   %1 = icmp sge i32 %0, 32
   %2 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 32)
-  %3 = getelementptr i32, ptr %2, i32 %0
-  %4 = shl i32 %0, 1
-  %5 = icmp sge i32 %0, 32
-  %6 = extractvalue %struct.0 %p1, 1
-  %7 = icmp sge i64 %6, -2147483648
-  %8 = icmp sle i64 %6, 2147483647
-  %9 = and i1 %7, %8
-  %10 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  %11 = icmp sge i32 %p0, 0
-  %12 = trunc i64 %6 to i32
-  %13 = icmp slt i32 %p0, %12
-  %14 = and i1 %11, %13
-  %15 = icmp eq i32 %p0, 0
-  %16 = icmp eq i32 %12, 0
-  %17 = and i1 %15, %16
-  %18 = or i1 %14, %17
-  %19 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  %20 = getelementptr i32, ptr %2, i32 %0
-  %21 = extractvalue %struct.0 %p1, 0
-  %22 = getelementptr i32, ptr %21, i32 %p0
+  %3 = bitcast %view.i32 %2 to %view.i32
+  %4 = getelementptr i32, ptr %3, i32 %0
+  %5 = shl i32 %0, 1
+  %6 = icmp sge i32 %0, 32
+  %7 = extractvalue %struct.0 %p1, 1
+  %8 = icmp sge i64 %7, -2147483648
+  %9 = icmp sle i64 %7, 2147483647
+  %10 = and i1 %8, %9
+  %11 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  %12 = icmp sge i32 %p0, 0
+  %13 = trunc i64 %7 to i32
+  %14 = icmp slt i32 %p0, %13
+  %15 = and i1 %12, %14
+  %16 = icmp eq i32 %p0, 0
+  %17 = icmp eq i32 %13, 0
+  %18 = and i1 %16, %17
+  %19 = or i1 %15, %18
+  %20 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  %21 = getelementptr i32, ptr %2, i32 %0
+  %22 = extractvalue %struct.0 %p1, 0
+  %23 = getelementptr i32, ptr %22, i32 %p0
   br i1 %1, label %bb2, label %bb1
 
 bb1:
-  store i32 %4, ptr %3
+  store i32 %5, ptr %4
   br label %bb2
 
 bb2:
   call void @ilgpu.barrier.group()
-  br i1 %5, label %bb4, label %bb3
+  br i1 %6, label %bb4, label %bb3
 
 bb3:
-  call void @ilgpu.debug.assert(i1 %9, ptr %10)
-  call void @ilgpu.debug.assert(i1 %18, ptr %19)
-  %23 = load i32, ptr %20
-  store i32 %23, ptr %22
+  call void @ilgpu.debug.assert(i1 %10, ptr %11)
+  call void @ilgpu.debug.assert(i1 %19, ptr %20)
+  %24 = load i32, ptr %21
+  store i32 %24, ptr %23
   br label %bb4
 
 bb4:

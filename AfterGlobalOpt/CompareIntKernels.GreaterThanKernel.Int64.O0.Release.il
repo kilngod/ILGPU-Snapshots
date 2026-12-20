@@ -22,14 +22,14 @@ entry:
   %6 = addrspacecast ptr %0 to ptr<%struct.2>
   %7 = call %view.i64 @get_BaseView(ptr<%struct.2> %6)
   %8 = call i32 @ComputeLinearIndex(ptr<%struct.2> %6, i32 %p0)
-  %9 = addrspacecast ptr %1 to ptr<%struct.2>
-  %10 = call %view.i64 @get_BaseView(ptr<%struct.2> %9)
-  %11 = call i32 @ComputeLinearIndex(ptr<%struct.2> %9, i32 %p0)
-  %12 = getelementptr i64, ptr %10, i32 %11
-  %13 = load i64, ptr %12
-  %14 = getelementptr i64, ptr %7, i32 %8
+  %9 = getelementptr i64, ptr %7, i32 %8
+  %10 = load i64, ptr %9
+  %11 = addrspacecast ptr %1 to ptr<%struct.2>
+  %12 = call %view.i64 @get_BaseView(ptr<%struct.2> %11)
+  %13 = call i32 @ComputeLinearIndex(ptr<%struct.2> %11, i32 %p0)
+  %14 = getelementptr i64, ptr %12, i32 %13
   %15 = load i64, ptr %14
-  %16 = icmp sgt i64 %15, %13
+  %16 = icmp sgt i64 %10, %15
   %17 = getelementptr i32, ptr %4, i32 %5
   br i1 %16, label %bb2, label %bb1
 

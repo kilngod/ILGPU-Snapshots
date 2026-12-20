@@ -14,21 +14,22 @@ entry:
   store %struct.1 %p1, ptr %0
   %1 = call ptr<%struct.2> addrspace(local) @ilgpu.gc_init(@g0)
   call void @.ctor()
-  %2 = getelementptr inbounds %struct.2, ptr %1, i32 0, i32 0
-  store i32 %p2, ptr %2
-  %3 = getelementptr inbounds %struct.2, ptr %1, i32 0, i32 1
-  store i32 %p3, ptr %3
-  %4 = addrspacecast ptr %0 to ptr<%struct.1>
-  %5 = call %view.i32 @get_BaseView(ptr<%struct.1> %4)
-  %6 = call i32 @ComputeLinearIndex(ptr<%struct.1> %4, i32 %p0)
-  %7 = getelementptr inbounds %struct.2, ptr %1, i32 0, i32 0
-  %8 = load i32, ptr %7
-  %9 = getelementptr inbounds %struct.2, ptr %1, i32 0, i32 1
-  %10 = load i32, ptr %9
-  %11 = getelementptr i32, ptr %5, i32 %6
-  %12 = mul i32 %p0, %8
-  %13 = add i32 %12, %10
-  store i32 %13, ptr %11
+  %2 = addrspacecast ptr %1 to ptr<%struct.2>
+  %3 = getelementptr inbounds %struct.2, ptr %2, i32 0, i32 0
+  store i32 %p2, ptr %3
+  %4 = getelementptr inbounds %struct.2, ptr %1, i32 0, i32 1
+  store i32 %p3, ptr %4
+  %5 = addrspacecast ptr %0 to ptr<%struct.1>
+  %6 = call %view.i32 @get_BaseView(ptr<%struct.1> %5)
+  %7 = call i32 @ComputeLinearIndex(ptr<%struct.1> %5, i32 %p0)
+  %8 = getelementptr inbounds %struct.2, ptr %1, i32 0, i32 0
+  %9 = load i32, ptr %8
+  %10 = getelementptr inbounds %struct.2, ptr %1, i32 0, i32 1
+  %11 = load i32, ptr %10
+  %12 = getelementptr i32, ptr %6, i32 %7
+  %13 = mul i32 %p0, %9
+  %14 = add i32 %13, %11
+  store i32 %14, ptr %12
   ret void
 
 }

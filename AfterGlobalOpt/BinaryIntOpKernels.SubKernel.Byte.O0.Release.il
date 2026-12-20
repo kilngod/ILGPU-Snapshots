@@ -19,16 +19,16 @@ entry:
   %6 = addrspacecast ptr %0 to ptr<%struct.1>
   %7 = call %view.i8 @get_BaseView(ptr<%struct.1> %6)
   %8 = call i32 @ComputeLinearIndex(ptr<%struct.1> %6, i32 %p0)
-  %9 = addrspacecast ptr %1 to ptr<%struct.1>
-  %10 = call %view.i8 @get_BaseView(ptr<%struct.1> %9)
-  %11 = call i32 @ComputeLinearIndex(ptr<%struct.1> %9, i32 %p0)
-  %12 = getelementptr i8, ptr %10, i32 %11
-  %13 = load i8, ptr %12
-  %14 = getelementptr i8, ptr %7, i32 %8
+  %9 = getelementptr i8, ptr %7, i32 %8
+  %10 = load i8, ptr %9
+  %11 = addrspacecast ptr %1 to ptr<%struct.1>
+  %12 = call %view.i8 @get_BaseView(ptr<%struct.1> %11)
+  %13 = call i32 @ComputeLinearIndex(ptr<%struct.1> %11, i32 %p0)
+  %14 = getelementptr i8, ptr %12, i32 %13
   %15 = load i8, ptr %14
   %16 = getelementptr i8, ptr %4, i32 %5
-  %17 = zext i8 %15 to i32
-  %18 = zext i8 %13 to i32
+  %17 = zext i8 %10 to i32
+  %18 = zext i8 %15 to i32
   %19 = sub i32 %17, %18
   %20 = trunc i32 %19 to i8
   store i8 %20, ptr %16

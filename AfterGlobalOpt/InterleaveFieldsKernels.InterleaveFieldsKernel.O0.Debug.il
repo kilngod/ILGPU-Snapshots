@@ -14,223 +14,239 @@ entry:
   %1 = addrspacecast ptr %0 to ptr<%struct.3>
   %2 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
   %3 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %4 = alloca i32, i32 1
-  store i32 %p0, ptr %4
-  %5 = addrspacecast ptr %4 to ptr<i32>
-  %6 = call i32 @get_X(ptr<i32> %5)
-  %7 = getelementptr %struct.1, ptr %2, i32 %3
-  %8 = getelementptr inbounds %struct.1, ptr %7, i32 0, i32 0
-  %9 = bitcast ptr %8 to ptr ; %struct.0 -> i32
-  store i32 %6, ptr %9
-  %10 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
-  %11 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %12 = alloca i32, i32 1
-  store i32 0, ptr %12
-  %13 = addrspacecast ptr %12 to ptr<i32>
-  call void @.ctor(ptr<i32> %13, i32 1)
-  %14 = load i32, ptr %12
-  %15 = alloca i32, i32 1
-  store i32 %p0, ptr %15
-  %16 = alloca i32, i32 1
-  store i32 %14, ptr %16
-  %17 = alloca i32, i32 1
-  %18 = addrspacecast ptr %15 to ptr<i32>
-  %19 = call i32 @get_X(ptr<i32> %18)
-  %20 = addrspacecast ptr %16 to ptr<i32>
-  %21 = call i32 @get_X(ptr<i32> %20)
-  store i32 0, ptr %17
-  %22 = addrspacecast ptr %17 to ptr<i32>
-  %23 = add i32 %19, %21
-  call void @.ctor(ptr<i32> %22, i32 %23)
-  %24 = load i32, ptr %17
-  %25 = alloca i32, i32 1
-  store i32 %24, ptr %25
-  %26 = addrspacecast ptr %25 to ptr<i32>
+  %4 = getelementptr %struct.1, ptr %2, i32 %3
+  %5 = getelementptr inbounds %struct.1, ptr %4, i32 0, i32 0
+  %6 = bitcast ptr %5 to ptr ; %struct.0 -> i8
+  %7 = load i8, ptr %6
+  %8 = alloca i32, i32 1
+  store i32 %p0, ptr %8
+  %9 = addrspacecast ptr %8 to ptr<i32>
+  %10 = call i32 @get_X(ptr<i32> %9)
+  %11 = bitcast ptr %5 to ptr ; %struct.0 -> i32
+  store i32 %10, ptr %11
+  %12 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
+  %13 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
+  %14 = getelementptr %struct.1, ptr %12, i32 %13
+  %15 = getelementptr inbounds %struct.1, ptr %14, i32 0, i32 0
+  %16 = bitcast ptr %15 to ptr ; %struct.0 -> i8
+  %17 = load i8, ptr %16
+  %18 = alloca i32, i32 1
+  store i32 0, ptr %18
+  %19 = addrspacecast ptr %18 to ptr<i32>
+  call void @.ctor(ptr<i32> %19, i32 1)
+  %20 = load i32, ptr %18
+  %21 = alloca i32, i32 1
+  store i32 %p0, ptr %21
+  %22 = alloca i32, i32 1
+  store i32 %20, ptr %22
+  %23 = alloca i32, i32 1
+  %24 = addrspacecast ptr %21 to ptr<i32>
+  %25 = call i32 @get_X(ptr<i32> %24)
+  %26 = addrspacecast ptr %22 to ptr<i32>
   %27 = call i32 @get_X(ptr<i32> %26)
-  %28 = getelementptr %struct.1, ptr %10, i32 %11
-  %29 = getelementptr inbounds %struct.1, ptr %28, i32 0, i32 0
-  %30 = bitcast ptr %29 to ptr ; %struct.0 -> i32
-  %31 = getelementptr i32, ptr %30, i32 1
-  store i32 %27, ptr %31
-  %32 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
-  %33 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %34 = alloca i32, i32 1
-  store i32 0, ptr %34
-  %35 = addrspacecast ptr %34 to ptr<i32>
-  call void @.ctor(ptr<i32> %35, i32 2)
-  %36 = load i32, ptr %34
-  %37 = alloca i32, i32 1
-  store i32 %p0, ptr %37
-  %38 = alloca i32, i32 1
-  store i32 %36, ptr %38
-  %39 = alloca i32, i32 1
-  %40 = addrspacecast ptr %37 to ptr<i32>
-  %41 = call i32 @get_X(ptr<i32> %40)
-  %42 = addrspacecast ptr %38 to ptr<i32>
-  %43 = call i32 @get_X(ptr<i32> %42)
-  store i32 0, ptr %39
-  %44 = addrspacecast ptr %39 to ptr<i32>
-  %45 = add i32 %41, %43
-  call void @.ctor(ptr<i32> %44, i32 %45)
-  %46 = load i32, ptr %39
+  store i32 0, ptr %23
+  %28 = addrspacecast ptr %23 to ptr<i32>
+  %29 = add i32 %25, %27
+  call void @.ctor(ptr<i32> %28, i32 %29)
+  %30 = load i32, ptr %23
+  %31 = alloca i32, i32 1
+  store i32 %30, ptr %31
+  %32 = addrspacecast ptr %31 to ptr<i32>
+  %33 = call i32 @get_X(ptr<i32> %32)
+  %34 = bitcast ptr %15 to ptr ; %struct.0 -> i32
+  %35 = getelementptr i32, ptr %34, i32 1
+  store i32 %33, ptr %35
+  %36 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
+  %37 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
+  %38 = getelementptr %struct.1, ptr %36, i32 %37
+  %39 = getelementptr inbounds %struct.1, ptr %38, i32 0, i32 0
+  %40 = bitcast ptr %39 to ptr ; %struct.0 -> i8
+  %41 = load i8, ptr %40
+  %42 = alloca i32, i32 1
+  store i32 0, ptr %42
+  %43 = addrspacecast ptr %42 to ptr<i32>
+  call void @.ctor(ptr<i32> %43, i32 2)
+  %44 = load i32, ptr %42
+  %45 = alloca i32, i32 1
+  store i32 %p0, ptr %45
+  %46 = alloca i32, i32 1
+  store i32 %44, ptr %46
   %47 = alloca i32, i32 1
-  store i32 %46, ptr %47
-  %48 = addrspacecast ptr %47 to ptr<i32>
+  %48 = addrspacecast ptr %45 to ptr<i32>
   %49 = call i32 @get_X(ptr<i32> %48)
-  %50 = getelementptr %struct.1, ptr %32, i32 %33
-  %51 = getelementptr inbounds %struct.1, ptr %50, i32 0, i32 0
-  %52 = bitcast ptr %51 to ptr ; %struct.0 -> i32
-  %53 = getelementptr i32, ptr %52, i32 2
-  store i32 %49, ptr %53
-  %54 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
-  %55 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %56 = alloca i32, i32 1
-  store i32 0, ptr %56
-  %57 = addrspacecast ptr %56 to ptr<i32>
-  call void @.ctor(ptr<i32> %57, i32 3)
-  %58 = load i32, ptr %56
-  %59 = alloca i32, i32 1
-  store i32 %p0, ptr %59
-  %60 = alloca i32, i32 1
-  store i32 %58, ptr %60
-  %61 = alloca i32, i32 1
-  %62 = addrspacecast ptr %59 to ptr<i32>
-  %63 = call i32 @get_X(ptr<i32> %62)
-  %64 = addrspacecast ptr %60 to ptr<i32>
-  %65 = call i32 @get_X(ptr<i32> %64)
-  store i32 0, ptr %61
-  %66 = addrspacecast ptr %61 to ptr<i32>
-  %67 = add i32 %63, %65
-  call void @.ctor(ptr<i32> %66, i32 %67)
-  %68 = load i32, ptr %61
+  %50 = addrspacecast ptr %46 to ptr<i32>
+  %51 = call i32 @get_X(ptr<i32> %50)
+  store i32 0, ptr %47
+  %52 = addrspacecast ptr %47 to ptr<i32>
+  %53 = add i32 %49, %51
+  call void @.ctor(ptr<i32> %52, i32 %53)
+  %54 = load i32, ptr %47
+  %55 = alloca i32, i32 1
+  store i32 %54, ptr %55
+  %56 = addrspacecast ptr %55 to ptr<i32>
+  %57 = call i32 @get_X(ptr<i32> %56)
+  %58 = bitcast ptr %39 to ptr ; %struct.0 -> i32
+  %59 = getelementptr i32, ptr %58, i32 2
+  store i32 %57, ptr %59
+  %60 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
+  %61 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
+  %62 = getelementptr %struct.1, ptr %60, i32 %61
+  %63 = getelementptr inbounds %struct.1, ptr %62, i32 0, i32 0
+  %64 = bitcast ptr %63 to ptr ; %struct.0 -> i8
+  %65 = load i8, ptr %64
+  %66 = alloca i32, i32 1
+  store i32 0, ptr %66
+  %67 = addrspacecast ptr %66 to ptr<i32>
+  call void @.ctor(ptr<i32> %67, i32 3)
+  %68 = load i32, ptr %66
   %69 = alloca i32, i32 1
-  store i32 %68, ptr %69
-  %70 = addrspacecast ptr %69 to ptr<i32>
-  %71 = call i32 @get_X(ptr<i32> %70)
-  %72 = getelementptr %struct.1, ptr %54, i32 %55
-  %73 = getelementptr inbounds %struct.1, ptr %72, i32 0, i32 0
-  %74 = bitcast ptr %73 to ptr ; %struct.0 -> i32
-  %75 = getelementptr i32, ptr %74, i32 3
-  store i32 %71, ptr %75
-  %76 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
-  %77 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %78 = alloca i32, i32 1
-  store i32 0, ptr %78
-  %79 = addrspacecast ptr %78 to ptr<i32>
-  call void @.ctor(ptr<i32> %79, i32 4)
-  %80 = load i32, ptr %78
-  %81 = alloca i32, i32 1
-  store i32 %p0, ptr %81
-  %82 = alloca i32, i32 1
-  store i32 %80, ptr %82
-  %83 = alloca i32, i32 1
-  %84 = addrspacecast ptr %81 to ptr<i32>
-  %85 = call i32 @get_X(ptr<i32> %84)
-  %86 = addrspacecast ptr %82 to ptr<i32>
-  %87 = call i32 @get_X(ptr<i32> %86)
-  store i32 0, ptr %83
-  %88 = addrspacecast ptr %83 to ptr<i32>
-  %89 = add i32 %85, %87
-  call void @.ctor(ptr<i32> %88, i32 %89)
-  %90 = load i32, ptr %83
-  %91 = alloca i32, i32 1
-  store i32 %90, ptr %91
-  %92 = addrspacecast ptr %91 to ptr<i32>
-  %93 = call i32 @get_X(ptr<i32> %92)
-  %94 = getelementptr %struct.1, ptr %76, i32 %77
-  %95 = getelementptr inbounds %struct.1, ptr %94, i32 0, i32 4
-  %96 = bitcast ptr %95 to ptr ; %struct.0 -> i32
-  store i32 %93, ptr %96
-  %97 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
-  %98 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %99 = alloca i32, i32 1
-  store i32 0, ptr %99
-  %100 = addrspacecast ptr %99 to ptr<i32>
-  call void @.ctor(ptr<i32> %100, i32 5)
-  %101 = load i32, ptr %99
-  %102 = alloca i32, i32 1
-  store i32 %p0, ptr %102
+  store i32 %p0, ptr %69
+  %70 = alloca i32, i32 1
+  store i32 %68, ptr %70
+  %71 = alloca i32, i32 1
+  %72 = addrspacecast ptr %69 to ptr<i32>
+  %73 = call i32 @get_X(ptr<i32> %72)
+  %74 = addrspacecast ptr %70 to ptr<i32>
+  %75 = call i32 @get_X(ptr<i32> %74)
+  store i32 0, ptr %71
+  %76 = addrspacecast ptr %71 to ptr<i32>
+  %77 = add i32 %73, %75
+  call void @.ctor(ptr<i32> %76, i32 %77)
+  %78 = load i32, ptr %71
+  %79 = alloca i32, i32 1
+  store i32 %78, ptr %79
+  %80 = addrspacecast ptr %79 to ptr<i32>
+  %81 = call i32 @get_X(ptr<i32> %80)
+  %82 = bitcast ptr %63 to ptr ; %struct.0 -> i32
+  %83 = getelementptr i32, ptr %82, i32 3
+  store i32 %81, ptr %83
+  %84 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
+  %85 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
+  %86 = getelementptr %struct.1, ptr %84, i32 %85
+  %87 = getelementptr inbounds %struct.1, ptr %86, i32 0, i32 4
+  %88 = bitcast ptr %87 to ptr ; %struct.0 -> i8
+  %89 = load i8, ptr %88
+  %90 = alloca i32, i32 1
+  store i32 0, ptr %90
+  %91 = addrspacecast ptr %90 to ptr<i32>
+  call void @.ctor(ptr<i32> %91, i32 4)
+  %92 = load i32, ptr %90
+  %93 = alloca i32, i32 1
+  store i32 %p0, ptr %93
+  %94 = alloca i32, i32 1
+  store i32 %92, ptr %94
+  %95 = alloca i32, i32 1
+  %96 = addrspacecast ptr %93 to ptr<i32>
+  %97 = call i32 @get_X(ptr<i32> %96)
+  %98 = addrspacecast ptr %94 to ptr<i32>
+  %99 = call i32 @get_X(ptr<i32> %98)
+  store i32 0, ptr %95
+  %100 = addrspacecast ptr %95 to ptr<i32>
+  %101 = add i32 %97, %99
+  call void @.ctor(ptr<i32> %100, i32 %101)
+  %102 = load i32, ptr %95
   %103 = alloca i32, i32 1
-  store i32 %101, ptr %103
-  %104 = alloca i32, i32 1
-  %105 = addrspacecast ptr %102 to ptr<i32>
-  %106 = call i32 @get_X(ptr<i32> %105)
-  %107 = addrspacecast ptr %103 to ptr<i32>
-  %108 = call i32 @get_X(ptr<i32> %107)
-  store i32 0, ptr %104
-  %109 = addrspacecast ptr %104 to ptr<i32>
-  %110 = add i32 %106, %108
-  call void @.ctor(ptr<i32> %109, i32 %110)
-  %111 = load i32, ptr %104
-  %112 = alloca i32, i32 1
-  store i32 %111, ptr %112
-  %113 = addrspacecast ptr %112 to ptr<i32>
-  %114 = call i32 @get_X(ptr<i32> %113)
-  %115 = getelementptr %struct.1, ptr %97, i32 %98
-  %116 = getelementptr inbounds %struct.1, ptr %115, i32 0, i32 4
-  %117 = bitcast ptr %116 to ptr ; %struct.0 -> i32
-  %118 = getelementptr i32, ptr %117, i32 1
-  store i32 %114, ptr %118
-  %119 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
-  %120 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %121 = alloca i32, i32 1
-  store i32 0, ptr %121
-  %122 = addrspacecast ptr %121 to ptr<i32>
-  call void @.ctor(ptr<i32> %122, i32 6)
-  %123 = load i32, ptr %121
-  %124 = alloca i32, i32 1
-  store i32 %p0, ptr %124
-  %125 = alloca i32, i32 1
-  store i32 %123, ptr %125
+  store i32 %102, ptr %103
+  %104 = addrspacecast ptr %103 to ptr<i32>
+  %105 = call i32 @get_X(ptr<i32> %104)
+  %106 = bitcast ptr %87 to ptr ; %struct.0 -> i32
+  store i32 %105, ptr %106
+  %107 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
+  %108 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
+  %109 = getelementptr %struct.1, ptr %107, i32 %108
+  %110 = getelementptr inbounds %struct.1, ptr %109, i32 0, i32 4
+  %111 = bitcast ptr %110 to ptr ; %struct.0 -> i8
+  %112 = load i8, ptr %111
+  %113 = alloca i32, i32 1
+  store i32 0, ptr %113
+  %114 = addrspacecast ptr %113 to ptr<i32>
+  call void @.ctor(ptr<i32> %114, i32 5)
+  %115 = load i32, ptr %113
+  %116 = alloca i32, i32 1
+  store i32 %p0, ptr %116
+  %117 = alloca i32, i32 1
+  store i32 %115, ptr %117
+  %118 = alloca i32, i32 1
+  %119 = addrspacecast ptr %116 to ptr<i32>
+  %120 = call i32 @get_X(ptr<i32> %119)
+  %121 = addrspacecast ptr %117 to ptr<i32>
+  %122 = call i32 @get_X(ptr<i32> %121)
+  store i32 0, ptr %118
+  %123 = addrspacecast ptr %118 to ptr<i32>
+  %124 = add i32 %120, %122
+  call void @.ctor(ptr<i32> %123, i32 %124)
+  %125 = load i32, ptr %118
   %126 = alloca i32, i32 1
-  %127 = addrspacecast ptr %124 to ptr<i32>
+  store i32 %125, ptr %126
+  %127 = addrspacecast ptr %126 to ptr<i32>
   %128 = call i32 @get_X(ptr<i32> %127)
-  %129 = addrspacecast ptr %125 to ptr<i32>
-  %130 = call i32 @get_X(ptr<i32> %129)
-  store i32 0, ptr %126
-  %131 = addrspacecast ptr %126 to ptr<i32>
-  %132 = add i32 %128, %130
-  call void @.ctor(ptr<i32> %131, i32 %132)
-  %133 = load i32, ptr %126
-  %134 = alloca i32, i32 1
-  store i32 %133, ptr %134
-  %135 = addrspacecast ptr %134 to ptr<i32>
-  %136 = call i32 @get_X(ptr<i32> %135)
-  %137 = getelementptr %struct.1, ptr %119, i32 %120
-  %138 = getelementptr inbounds %struct.1, ptr %137, i32 0, i32 4
-  %139 = bitcast ptr %138 to ptr ; %struct.0 -> i32
-  %140 = getelementptr i32, ptr %139, i32 2
-  store i32 %136, ptr %140
-  %141 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
-  %142 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
-  %143 = alloca i32, i32 1
-  store i32 0, ptr %143
-  %144 = addrspacecast ptr %143 to ptr<i32>
-  call void @.ctor(ptr<i32> %144, i32 7)
-  %145 = load i32, ptr %143
-  %146 = alloca i32, i32 1
-  store i32 %p0, ptr %146
-  %147 = alloca i32, i32 1
-  store i32 %145, ptr %147
-  %148 = alloca i32, i32 1
-  %149 = addrspacecast ptr %146 to ptr<i32>
-  %150 = call i32 @get_X(ptr<i32> %149)
-  %151 = addrspacecast ptr %147 to ptr<i32>
+  %129 = bitcast ptr %110 to ptr ; %struct.0 -> i32
+  %130 = getelementptr i32, ptr %129, i32 1
+  store i32 %128, ptr %130
+  %131 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
+  %132 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
+  %133 = getelementptr %struct.1, ptr %131, i32 %132
+  %134 = getelementptr inbounds %struct.1, ptr %133, i32 0, i32 4
+  %135 = bitcast ptr %134 to ptr ; %struct.0 -> i8
+  %136 = load i8, ptr %135
+  %137 = alloca i32, i32 1
+  store i32 0, ptr %137
+  %138 = addrspacecast ptr %137 to ptr<i32>
+  call void @.ctor(ptr<i32> %138, i32 6)
+  %139 = load i32, ptr %137
+  %140 = alloca i32, i32 1
+  store i32 %p0, ptr %140
+  %141 = alloca i32, i32 1
+  store i32 %139, ptr %141
+  %142 = alloca i32, i32 1
+  %143 = addrspacecast ptr %140 to ptr<i32>
+  %144 = call i32 @get_X(ptr<i32> %143)
+  %145 = addrspacecast ptr %141 to ptr<i32>
+  %146 = call i32 @get_X(ptr<i32> %145)
+  store i32 0, ptr %142
+  %147 = addrspacecast ptr %142 to ptr<i32>
+  %148 = add i32 %144, %146
+  call void @.ctor(ptr<i32> %147, i32 %148)
+  %149 = load i32, ptr %142
+  %150 = alloca i32, i32 1
+  store i32 %149, ptr %150
+  %151 = addrspacecast ptr %150 to ptr<i32>
   %152 = call i32 @get_X(ptr<i32> %151)
-  store i32 0, ptr %148
-  %153 = addrspacecast ptr %148 to ptr<i32>
-  %154 = add i32 %150, %152
-  call void @.ctor(ptr<i32> %153, i32 %154)
-  %155 = load i32, ptr %148
-  %156 = alloca i32, i32 1
-  store i32 %155, ptr %156
-  %157 = addrspacecast ptr %156 to ptr<i32>
-  %158 = call i32 @get_X(ptr<i32> %157)
-  %159 = getelementptr %struct.1, ptr %141, i32 %142
-  %160 = getelementptr inbounds %struct.1, ptr %159, i32 0, i32 4
-  %161 = bitcast ptr %160 to ptr ; %struct.0 -> i32
-  %162 = getelementptr i32, ptr %161, i32 3
-  store i32 %158, ptr %162
+  %153 = bitcast ptr %134 to ptr ; %struct.0 -> i32
+  %154 = getelementptr i32, ptr %153, i32 2
+  store i32 %152, ptr %154
+  %155 = call %view.struct @get_BaseView(ptr<%struct.3> %1)
+  %156 = call i32 @ComputeLinearIndex(ptr<%struct.3> %1, i32 %p0)
+  %157 = getelementptr %struct.1, ptr %155, i32 %156
+  %158 = getelementptr inbounds %struct.1, ptr %157, i32 0, i32 4
+  %159 = bitcast ptr %158 to ptr ; %struct.0 -> i8
+  %160 = load i8, ptr %159
+  %161 = alloca i32, i32 1
+  store i32 0, ptr %161
+  %162 = addrspacecast ptr %161 to ptr<i32>
+  call void @.ctor(ptr<i32> %162, i32 7)
+  %163 = load i32, ptr %161
+  %164 = alloca i32, i32 1
+  store i32 %p0, ptr %164
+  %165 = alloca i32, i32 1
+  store i32 %163, ptr %165
+  %166 = alloca i32, i32 1
+  %167 = addrspacecast ptr %164 to ptr<i32>
+  %168 = call i32 @get_X(ptr<i32> %167)
+  %169 = addrspacecast ptr %165 to ptr<i32>
+  %170 = call i32 @get_X(ptr<i32> %169)
+  store i32 0, ptr %166
+  %171 = addrspacecast ptr %166 to ptr<i32>
+  %172 = add i32 %168, %170
+  call void @.ctor(ptr<i32> %171, i32 %172)
+  %173 = load i32, ptr %166
+  %174 = alloca i32, i32 1
+  store i32 %173, ptr %174
+  %175 = addrspacecast ptr %174 to ptr<i32>
+  %176 = call i32 @get_X(ptr<i32> %175)
+  %177 = bitcast ptr %158 to ptr ; %struct.0 -> i32
+  %178 = getelementptr i32, ptr %177, i32 3
+  store i32 %176, ptr %178
   ret void
 
 }

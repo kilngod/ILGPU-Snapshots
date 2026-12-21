@@ -21,10 +21,10 @@ bb2:
   %4 = add i32 %2, 1
   %5 = add i32 %3, %2
   %6 = icmp slt i32 %2, 100
-  %7 = icmp sle i32 %5, 10
   br i1 %6, label %bb3, label %bb5
 
 bb3:
+  %7 = icmp sle i32 %5, 10
   br i1 %7, label %bb6, label %bb4
 
 bb4:
@@ -110,4 +110,3 @@ entry:
   ret %view.i32 %1
 
 }
-

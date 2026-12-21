@@ -20,17 +20,17 @@ bb2:
   %5 = icmp slt i32 %1, 10
   %6 = addrspacecast ptr %2 to ptr<%struct.0>
   %7 = srem i32 %1, 2
-  %8 = icmp ne i32 %7, 0
-  %9 = add i32 %4, %1
+  %8 = add i32 %4, %1
   br i1 %5, label %bb4, label %bb3
 
 bb3:
-  %10 = call ptr<i32> @get_Item(ptr<%struct.0> %6, i32 %3)
-  store i32 %4, ptr %10
+  %9 = call ptr<i32> @get_Item(ptr<%struct.0> %6, i32 %3)
+  store i32 %4, ptr %9
   ret void
 
 bb4:
-  br i1 %8, label %bb6, label %bb5
+  %10 = icmp ne i32 %7, 0
+  br i1 %10, label %bb6, label %bb5
 
 bb5:
   br label %bb7
@@ -42,7 +42,7 @@ bb7:
   %11 = phi i32 [ %1, %bb5 ], [ %1, %bb6 ]
   %12 = phi ptr<%struct.0> addrspace(local) [ %2, %bb5 ], [ %2, %bb6 ]
   %13 = phi i32 [ %3, %bb5 ], [ %3, %bb6 ]
-  %14 = phi i32 [ %4, %bb5 ], [ %9, %bb6 ]
+  %14 = phi i32 [ %4, %bb5 ], [ %8, %bb6 ]
   %15 = add i32 %11, 1
   br label %bb2
 
@@ -265,4 +265,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

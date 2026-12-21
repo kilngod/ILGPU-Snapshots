@@ -21,19 +21,19 @@ bb2:
   %4 = add i32 %2, 1
   %5 = icmp slt i32 %2, 10
   %6 = srem i32 %2, 2
-  %7 = icmp ne i32 %6, 0
-  %8 = add i32 %3, %2
+  %7 = add i32 %3, %2
   br i1 %5, label %bb4, label %bb3
 
 bb3:
-  %9 = call %view.i32 @get_BaseView(ptr<%struct.1> %1)
-  %10 = call i32 @ComputeLinearIndex(ptr<%struct.1> %1, i32 %p0)
-  %11 = getelementptr i32, ptr %9, i32 %10
-  store i32 %3, ptr %11
+  %8 = call %view.i32 @get_BaseView(ptr<%struct.1> %1)
+  %9 = call i32 @ComputeLinearIndex(ptr<%struct.1> %1, i32 %p0)
+  %10 = getelementptr i32, ptr %8, i32 %9
+  store i32 %3, ptr %10
   ret void
 
 bb4:
-  br i1 %7, label %bb6, label %bb5
+  %11 = icmp ne i32 %6, 0
+  br i1 %11, label %bb6, label %bb5
 
 bb5:
   br label %bb7
@@ -42,7 +42,7 @@ bb6:
   br label %bb7
 
 bb7:
-  %12 = phi i32 [ %3, %bb5 ], [ %8, %bb6 ]
+  %12 = phi i32 [ %3, %bb5 ], [ %7, %bb6 ]
   br label %bb2
 
 }
@@ -128,4 +128,3 @@ entry:
   ret %view.i32 %1
 
 }
-

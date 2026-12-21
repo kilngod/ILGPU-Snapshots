@@ -33,10 +33,10 @@ bb2:
   %18 = add i32 %16, 1
   %19 = add i32 %17, %16
   %20 = icmp slt i32 %16, 100
-  %21 = icmp sle i32 %19, 10
   br i1 %20, label %bb3, label %bb5
 
 bb3:
+  %21 = icmp sle i32 %19, 10
   br i1 %21, label %bb6, label %bb4
 
 bb4:
@@ -53,4 +53,3 @@ bb6:
   br label %bb2
 
 }
-

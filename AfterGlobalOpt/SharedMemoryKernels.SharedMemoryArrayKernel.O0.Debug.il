@@ -16,14 +16,12 @@ entry:
   %3 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 64)
   %4 = bitcast %view.i32 %3 to %view.i32
   %5 = getelementptr i32, ptr %4, i32 %1
-  %6 = icmp sge i32 %1, 64
-  %7 = add i32 %1, 1
-  %8 = call i32 @ilgpu.group.dim()
-  %9 = srem i32 %7, %8
-  %10 = icmp sge i32 %9, 64
-  %11 = addrspacecast ptr %0 to ptr<%struct.1>
-  %12 = getelementptr i32, ptr %3, i32 %9
-  %13 = getelementptr i32, ptr %3, i32 %1
+  %6 = add i32 %1, 1
+  %7 = call i32 @ilgpu.group.dim()
+  %8 = srem i32 %6, %7
+  %9 = addrspacecast ptr %0 to ptr<%struct.1>
+  %10 = getelementptr i32, ptr %3, i32 %8
+  %11 = getelementptr i32, ptr %3, i32 %1
   br i1 %2, label %bb2, label %bb1
 
 bb1:
@@ -32,23 +30,25 @@ bb1:
 
 bb2:
   call void @ilgpu.barrier.group()
-  br i1 %6, label %bb7, label %bb3
+  %12 = icmp sge i32 %1, 64
+  br i1 %12, label %bb7, label %bb3
 
 bb3:
-  br i1 %10, label %bb5, label %bb4
+  %13 = icmp sge i32 %8, 64
+  br i1 %13, label %bb5, label %bb4
 
 bb4:
-  %14 = call %view.i32 @get_BaseView(ptr<%struct.1> %11)
-  %15 = call i32 @ComputeLinearIndex(ptr<%struct.1> %11, i32 %p0)
-  %16 = load i32, ptr %12
+  %14 = call %view.i32 @get_BaseView(ptr<%struct.1> %9)
+  %15 = call i32 @ComputeLinearIndex(ptr<%struct.1> %9, i32 %p0)
+  %16 = load i32, ptr %10
   %17 = getelementptr i32, ptr %14, i32 %15
   store i32 %16, ptr %17
   br label %bb6
 
 bb5:
-  %18 = call %view.i32 @get_BaseView(ptr<%struct.1> %11)
-  %19 = call i32 @ComputeLinearIndex(ptr<%struct.1> %11, i32 %p0)
-  %20 = load i32, ptr %13
+  %18 = call %view.i32 @get_BaseView(ptr<%struct.1> %9)
+  %19 = call i32 @ComputeLinearIndex(ptr<%struct.1> %9, i32 %p0)
+  %20 = load i32, ptr %11
   %21 = getelementptr i32, ptr %18, i32 %19
   store i32 %20, ptr %21
   br label %bb6
@@ -142,4 +142,3 @@ entry:
   ret %view.i32 %1
 
 }
-

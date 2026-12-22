@@ -17,9 +17,8 @@ entry:
   %4 = bitcast %view.i32 %3 to %view.i32
   %5 = getelementptr i32, ptr %4, i32 %1
   %6 = shl i32 %1, 1
-  %7 = icmp sge i32 %1, 32
-  %8 = addrspacecast ptr %0 to ptr<%struct.1>
-  %9 = getelementptr i32, ptr %3, i32 %1
+  %7 = addrspacecast ptr %0 to ptr<%struct.1>
+  %8 = getelementptr i32, ptr %3, i32 %1
   br i1 %2, label %bb2, label %bb1
 
 bb1:
@@ -28,12 +27,13 @@ bb1:
 
 bb2:
   call void @ilgpu.barrier.group()
-  br i1 %7, label %bb4, label %bb3
+  %9 = icmp sge i32 %1, 32
+  br i1 %9, label %bb4, label %bb3
 
 bb3:
-  %10 = call %view.i32 @get_BaseView(ptr<%struct.1> %8)
-  %11 = call i32 @ComputeLinearIndex(ptr<%struct.1> %8, i32 %p0)
-  %12 = load i32, ptr %9
+  %10 = call %view.i32 @get_BaseView(ptr<%struct.1> %7)
+  %11 = call i32 @ComputeLinearIndex(ptr<%struct.1> %7, i32 %p0)
+  %12 = load i32, ptr %8
   %13 = getelementptr i32, ptr %10, i32 %11
   store i32 %12, ptr %13
   br label %bb4
@@ -110,4 +110,3 @@ entry:
   ret %view.i32 %1
 
 }
-

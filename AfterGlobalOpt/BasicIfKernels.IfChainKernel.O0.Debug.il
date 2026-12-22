@@ -11,29 +11,29 @@ entry:
   store %struct.1 %p1, ptr %0
   %1 = icmp ne i32 %p2, 0
   %2 = addrspacecast ptr %0 to ptr<%struct.1>
-  %3 = icmp ne i32 %p2, 1
-  %4 = icmp ne i32 %p2, 2
   br i1 %1, label %bb2, label %bb1
 
 bb1:
-  %5 = call %view.i32 @get_BaseView(ptr<%struct.1> %2)
-  %6 = call i32 @ComputeLinearIndex(ptr<%struct.1> %2, i32 %p0)
-  %7 = getelementptr i32, ptr %5, i32 %6
-  store i32 10, ptr %7
+  %3 = call %view.i32 @get_BaseView(ptr<%struct.1> %2)
+  %4 = call i32 @ComputeLinearIndex(ptr<%struct.1> %2, i32 %p0)
+  %5 = getelementptr i32, ptr %3, i32 %4
+  store i32 10, ptr %5
   br label %bb7
 
 bb2:
-  br i1 %3, label %bb4, label %bb3
+  %6 = icmp ne i32 %p2, 1
+  br i1 %6, label %bb4, label %bb3
 
 bb3:
-  %8 = call %view.i32 @get_BaseView(ptr<%struct.1> %2)
-  %9 = call i32 @ComputeLinearIndex(ptr<%struct.1> %2, i32 %p0)
-  %10 = getelementptr i32, ptr %8, i32 %9
-  store i32 20, ptr %10
+  %7 = call %view.i32 @get_BaseView(ptr<%struct.1> %2)
+  %8 = call i32 @ComputeLinearIndex(ptr<%struct.1> %2, i32 %p0)
+  %9 = getelementptr i32, ptr %7, i32 %8
+  store i32 20, ptr %9
   br label %bb7
 
 bb4:
-  br i1 %4, label %bb6, label %bb5
+  %10 = icmp ne i32 %p2, 2
+  br i1 %10, label %bb6, label %bb5
 
 bb5:
   %11 = call %view.i32 @get_BaseView(ptr<%struct.1> %2)
@@ -135,4 +135,3 @@ entry:
   ret %view.i32 %1
 
 }
-

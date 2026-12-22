@@ -7,13 +7,13 @@ define void @PhiInliningKernel(i32 %p0, %struct.0 %p1, i32 %p2, i32 %p3) {
 entry:
   %0 = alloca %struct.0, i32 1
   store %struct.0 %p1, ptr %0
-  %1 = icmp sle i32 %p2, %p3
-  %2 = sub i32 %p2, %p3
-  %3 = sub i32 %p3, %p2
+  %1 = sub i32 %p2, %p3
+  %2 = sub i32 %p3, %p2
   br label %bb1
 
 bb1:
-  br i1 %1, label %bb3, label %bb2
+  %3 = icmp sle i32 %p2, %p3
+  br i1 %3, label %bb3, label %bb2
 
 bb2:
   br label %bb4
@@ -24,7 +24,7 @@ bb3:
 bb4:
   %4 = phi ptr<%struct.0> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
   %5 = phi i32 [ %p0, %bb2 ], [ %p0, %bb3 ]
-  %6 = phi i32 [ %2, %bb2 ], [ %3, %bb3 ]
+  %6 = phi i32 [ %1, %bb2 ], [ %2, %bb3 ]
   %7 = addrspacecast ptr %4 to ptr<%struct.0>
   %8 = call ptr<i32> @get_Item(ptr<%struct.0> %7, i32 %5)
   store i32 %6, ptr %8
@@ -249,4 +249,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

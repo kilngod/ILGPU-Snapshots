@@ -14,19 +14,19 @@ entry:
   %2 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 32)
   %3 = bitcast %view.i32 %2 to %view.i32
   %4 = call i32 @ilgpu.group.index()
-  %5 = icmp sge i32 %4, 32
-  %6 = addrspacecast ptr %1 to ptr<%view.i32>
-  %7 = shl i32 %4, 1
+  %5 = addrspacecast ptr %1 to ptr<%view.i32>
+  %6 = shl i32 %4, 1
   br label %bb1
 
 bb1:
   store %view.i32 %3, ptr %1
-  br i1 %5, label %bb3, label %bb2
+  %7 = icmp sge i32 %4, 32
+  br i1 %7, label %bb3, label %bb2
 
 bb2:
-  %8 = load %view.i32, ptr %6
+  %8 = load %view.i32, ptr %5
   %9 = getelementptr i32, ptr %8, i32 %4
-  store i32 %7, ptr %9
+  store i32 %6, ptr %9
   br label %bb3
 
 bb3:
@@ -270,4 +270,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

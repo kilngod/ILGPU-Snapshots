@@ -27,12 +27,12 @@ entry:
   %4 = add i32 %2, %3
   %5 = call i32 @ilgpu.grid.dim()
   %6 = mul i32 %5, %1
-  %7 = icmp slt i32 %4, %6
-  %8 = sub i32 %6, 1
+  %7 = sub i32 %6, 1
   br label %bb1
 
 bb1:
-  br i1 %7, label %bb3, label %bb2
+  %8 = icmp slt i32 %4, %6
+  br i1 %8, label %bb3, label %bb2
 
 bb2:
   br label %bb4
@@ -41,7 +41,7 @@ bb3:
   br label %bb4
 
 bb4:
-  %9 = phi i32 [ %8, %bb2 ], [ %4, %bb3 ]
+  %9 = phi i32 [ %7, %bb2 ], [ %4, %bb3 ]
   br label %bb5
 
 bb5:
@@ -266,4 +266,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

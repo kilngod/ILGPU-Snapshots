@@ -7,13 +7,12 @@ define void @NestedLabelKernel(i32 %p0, %struct.0 %p1, i32 %p2) {
 entry:
   %0 = alloca %struct.0, i32 1
   store %struct.0 %p1, ptr %0
-  %1 = icmp ne i32 %p2, 0
-  %2 = icmp ne i32 %p2, 1
-  %3 = mul i32 %p2, 3
+  %1 = mul i32 %p2, 3
   br label %bb1
 
 bb1:
-  br i1 %1, label %bb4, label %bb2
+  %2 = icmp ne i32 %p2, 0
+  br i1 %2, label %bb4, label %bb2
 
 bb2:
   br label %bb3
@@ -22,7 +21,8 @@ bb3:
   br label %bb8
 
 bb4:
-  br i1 %2, label %bb7, label %bb5
+  %3 = icmp ne i32 %p2, 1
+  br i1 %3, label %bb7, label %bb5
 
 bb5:
   br label %bb6
@@ -36,7 +36,7 @@ bb7:
 bb8:
   %4 = phi ptr<%struct.0> addrspace(local) [ %0, %bb3 ], [ %0, %bb6 ], [ %0, %bb7 ]
   %5 = phi i32 [ %p0, %bb3 ], [ %p0, %bb6 ], [ %p0, %bb7 ]
-  %6 = phi i32 [ 100, %bb3 ], [ 200, %bb6 ], [ %3, %bb7 ]
+  %6 = phi i32 [ 100, %bb3 ], [ 200, %bb6 ], [ %1, %bb7 ]
   %7 = addrspacecast ptr %4 to ptr<%struct.0>
   %8 = call ptr<i32> @get_Item(ptr<%struct.0> %7, i32 %5)
   store i32 %6, ptr %8
@@ -261,4 +261,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

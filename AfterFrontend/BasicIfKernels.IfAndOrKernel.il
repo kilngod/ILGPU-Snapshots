@@ -7,12 +7,12 @@ define void @IfAndOrKernel(i32 %p0, %struct.0 %p1, i32 %p2, i32 %p3) {
 entry:
   %0 = alloca %struct.0, i32 1
   store %struct.0 %p1, ptr %0
-  %1 = icmp sle i32 %p2, 0
-  %2 = icmp sgt i32 %p3, 0
+  %1 = icmp sgt i32 %p3, 0
   br label %bb1
 
 bb1:
-  br i1 %1, label %bb3, label %bb2
+  %2 = icmp sle i32 %p2, 0
+  br i1 %2, label %bb3, label %bb2
 
 bb2:
   br label %bb4
@@ -21,24 +21,24 @@ bb3:
   br label %bb4
 
 bb4:
-  %3 = phi i1 [ %2, %bb2 ], [ false, %bb3 ]
+  %3 = phi i1 [ %1, %bb2 ], [ false, %bb3 ]
   %4 = phi ptr<%struct.0> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
   %5 = phi i32 [ %p0, %bb2 ], [ %p0, %bb3 ]
   %6 = phi i32 [ %p2, %bb2 ], [ %p2, %bb3 ]
   %7 = phi i32 [ %p3, %bb2 ], [ %p3, %bb3 ]
   %8 = xor i1 %3, -1
   %9 = addrspacecast ptr %4 to ptr<%struct.0>
-  %10 = icmp sgt i32 %6, 0
-  %11 = icmp sgt i32 %7, 0
+  %10 = icmp sgt i32 %7, 0
   br i1 %8, label %bb6, label %bb5
 
 bb5:
-  %12 = call ptr<i32> @get_Item(ptr<%struct.0> %9, i32 %5)
-  store i32 1, ptr %12
+  %11 = call ptr<i32> @get_Item(ptr<%struct.0> %9, i32 %5)
+  store i32 1, ptr %11
   br label %bb12
 
 bb6:
-  br i1 %10, label %bb8, label %bb7
+  %12 = icmp sgt i32 %6, 0
+  br i1 %12, label %bb8, label %bb7
 
 bb7:
   br label %bb9
@@ -47,7 +47,7 @@ bb8:
   br label %bb9
 
 bb9:
-  %13 = phi i1 [ %11, %bb7 ], [ true, %bb8 ]
+  %13 = phi i1 [ %10, %bb7 ], [ true, %bb8 ]
   %14 = phi ptr<%struct.0> addrspace(local) [ %4, %bb7 ], [ %4, %bb8 ]
   %15 = phi i32 [ %5, %bb7 ], [ %5, %bb8 ]
   %16 = xor i1 %13, -1
@@ -287,4 +287,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

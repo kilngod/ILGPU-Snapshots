@@ -7,18 +7,18 @@ define void @DeepPhiKernel(i32 %p0, %struct.0 %p1, i32 %p2) {
 entry:
   %0 = alloca %struct.0, i32 1
   store %struct.0 %p1, ptr %0
-  %1 = icmp sle i32 %p2, 100
-  %2 = icmp sle i32 %p2, 200
-  %3 = icmp sle i32 %p2, 300
   br label %bb1
 
 bb1:
+  %1 = icmp sle i32 %p2, 100
   br i1 %1, label %bb9, label %bb2
 
 bb2:
+  %2 = icmp sle i32 %p2, 200
   br i1 %2, label %bb7, label %bb3
 
 bb3:
+  %3 = icmp sle i32 %p2, 300
   br i1 %3, label %bb5, label %bb4
 
 bb4:
@@ -273,4 +273,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

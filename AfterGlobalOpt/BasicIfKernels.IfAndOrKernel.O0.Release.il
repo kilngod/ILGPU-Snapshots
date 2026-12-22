@@ -12,8 +12,7 @@ entry:
   %1 = icmp sle i32 %p2, 0
   %2 = icmp sgt i32 %p3, 0
   %3 = addrspacecast ptr %0 to ptr<%struct.1>
-  %4 = icmp sgt i32 %p2, 0
-  %5 = icmp sgt i32 %p3, 0
+  %4 = icmp sgt i32 %p3, 0
   br i1 %1, label %bb2, label %bb1
 
 bb1:
@@ -23,19 +22,20 @@ bb2:
   br label %bb3
 
 bb3:
-  %6 = phi i1 [ %2, %bb1 ], [ false, %bb2 ]
-  %7 = xor i1 %6, -1
-  br i1 %7, label %bb5, label %bb4
+  %5 = phi i1 [ %2, %bb1 ], [ false, %bb2 ]
+  %6 = xor i1 %5, -1
+  br i1 %6, label %bb5, label %bb4
 
 bb4:
-  %8 = call %view.i32 @get_BaseView(ptr<%struct.1> %3)
-  %9 = call i32 @ComputeLinearIndex(ptr<%struct.1> %3, i32 %p0)
-  %10 = getelementptr i32, ptr %8, i32 %9
-  store i32 1, ptr %10
+  %7 = call %view.i32 @get_BaseView(ptr<%struct.1> %3)
+  %8 = call i32 @ComputeLinearIndex(ptr<%struct.1> %3, i32 %p0)
+  %9 = getelementptr i32, ptr %7, i32 %8
+  store i32 1, ptr %9
   br label %bb11
 
 bb5:
-  br i1 %4, label %bb7, label %bb6
+  %10 = icmp sgt i32 %p2, 0
+  br i1 %10, label %bb7, label %bb6
 
 bb6:
   br label %bb8
@@ -44,7 +44,7 @@ bb7:
   br label %bb8
 
 bb8:
-  %11 = phi i1 [ %5, %bb6 ], [ true, %bb7 ]
+  %11 = phi i1 [ %4, %bb6 ], [ true, %bb7 ]
   %12 = xor i1 %11, -1
   br i1 %12, label %bb10, label %bb9
 
@@ -134,4 +134,3 @@ entry:
   ret %view.i32 %1
 
 }
-

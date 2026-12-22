@@ -16,26 +16,26 @@ entry:
   %3 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 64)
   %4 = bitcast %view.i32 %3 to %view.i32
   %5 = call i32 @ilgpu.group.index()
-  %6 = icmp sge i32 %5, 64
-  %7 = addrspacecast ptr %2 to ptr<%view.i32>
-  %8 = addrspacecast ptr %0 to ptr<i32>
-  %9 = call i32 @ilgpu.group.dim()
+  %6 = addrspacecast ptr %2 to ptr<%view.i32>
+  %7 = addrspacecast ptr %0 to ptr<i32>
+  %8 = call i32 @ilgpu.group.dim()
   br label %bb1
 
 bb1:
   store %view.i32 %4, ptr %2
-  br i1 %6, label %bb3, label %bb2
+  %9 = icmp sge i32 %5, 64
+  br i1 %9, label %bb3, label %bb2
 
 bb2:
-  %10 = load %view.i32, ptr %7
-  %11 = call i32 @get_X(ptr<i32> %8)
+  %10 = load %view.i32, ptr %6
+  %11 = call i32 @get_X(ptr<i32> %7)
   %12 = getelementptr i32, ptr %10, i32 %5
   store i32 %11, ptr %12
   br label %bb3
 
 bb3:
   %13 = phi i32 [ %5, %bb1 ], [ %5, %bb2 ]
-  %14 = phi i32 [ %9, %bb1 ], [ %9, %bb2 ]
+  %14 = phi i32 [ %8, %bb1 ], [ %8, %bb2 ]
   %15 = phi ptr<%struct.0> addrspace(local) [ %1, %bb1 ], [ %1, %bb2 ]
   %16 = phi ptr<i32> addrspace(local) [ %0, %bb1 ], [ %0, %bb2 ]
   %17 = phi ptr<%view.i32> addrspace(local) [ %2, %bb1 ], [ %2, %bb2 ]
@@ -43,31 +43,31 @@ bb3:
   %18 = icmp sge i32 %13, 64
   %19 = add i32 %13, 1
   %20 = srem i32 %19, %14
-  %21 = icmp sge i32 %20, 64
-  %22 = addrspacecast ptr %16 to ptr<i32>
-  %23 = addrspacecast ptr %15 to ptr<%struct.0>
-  %24 = addrspacecast ptr %17 to ptr<%view.i32>
-  %25 = addrspacecast ptr %16 to ptr<i32>
-  %26 = addrspacecast ptr %15 to ptr<%struct.0>
-  %27 = addrspacecast ptr %17 to ptr<%view.i32>
+  %21 = addrspacecast ptr %16 to ptr<i32>
+  %22 = addrspacecast ptr %15 to ptr<%struct.0>
+  %23 = addrspacecast ptr %17 to ptr<%view.i32>
+  %24 = addrspacecast ptr %16 to ptr<i32>
+  %25 = addrspacecast ptr %15 to ptr<%struct.0>
+  %26 = addrspacecast ptr %17 to ptr<%view.i32>
   br i1 %18, label %bb8, label %bb4
 
 bb4:
-  br i1 %21, label %bb6, label %bb5
+  %27 = icmp sge i32 %20, 64
+  br i1 %27, label %bb6, label %bb5
 
 bb5:
-  %28 = load i32, ptr %22
-  %29 = call ptr<i32> @get_Item(ptr<%struct.0> %23, i32 %28)
-  %30 = load %view.i32, ptr %24
+  %28 = load i32, ptr %21
+  %29 = call ptr<i32> @get_Item(ptr<%struct.0> %22, i32 %28)
+  %30 = load %view.i32, ptr %23
   %31 = getelementptr i32, ptr %30, i32 %20
   %32 = load i32, ptr %31
   store i32 %32, ptr %29
   br label %bb7
 
 bb6:
-  %33 = load i32, ptr %25
-  %34 = call ptr<i32> @get_Item(ptr<%struct.0> %26, i32 %33)
-  %35 = load %view.i32, ptr %27
+  %33 = load i32, ptr %24
+  %34 = call ptr<i32> @get_Item(ptr<%struct.0> %25, i32 %33)
+  %35 = load %view.i32, ptr %26
   %36 = getelementptr i32, ptr %35, i32 %13
   %37 = load i32, ptr %36
   store i32 %37, ptr %34
@@ -298,4 +298,3 @@ bb1:
   ret i32 %0
 
 }
-

@@ -10,15 +10,16 @@ entry:
   %0 = alloca %struct.1, i32 1
   store %struct.1 %p1, ptr %0
   %1 = icmp sle i32 %p2, 100
-  %2 = icmp sle i32 %p2, 200
-  %3 = icmp sle i32 %p2, 300
+  %2 = addrspacecast ptr %0 to ptr<%struct.1>
   br i1 %1, label %bb8, label %bb1
 
 bb1:
-  br i1 %2, label %bb6, label %bb2
+  %3 = icmp sle i32 %p2, 200
+  br i1 %3, label %bb6, label %bb2
 
 bb2:
-  br i1 %3, label %bb4, label %bb3
+  %4 = icmp sle i32 %p2, 300
+  br i1 %4, label %bb4, label %bb3
 
 bb3:
   br label %bb5
@@ -27,28 +28,25 @@ bb4:
   br label %bb5
 
 bb5:
-  %4 = phi i32 [ 4, %bb3 ], [ 3, %bb4 ]
+  %5 = phi i32 [ 4, %bb3 ], [ 3, %bb4 ]
   br label %bb7
 
 bb6:
   br label %bb7
 
 bb7:
-  %5 = phi i32 [ %4, %bb5 ], [ 2, %bb6 ]
+  %6 = phi i32 [ %5, %bb5 ], [ 2, %bb6 ]
   br label %bb9
 
 bb8:
   br label %bb9
 
 bb9:
-  %6 = phi ptr<%struct.0> addrspace(local)
-  %7 = phi i32 [ %p0, %bb7 ], [ %p0, %bb8 ]
-  %8 = phi i32 [ %5, %bb7 ], [ 1, %bb8 ]
-  %9 = addrspacecast ptr %6 to ptr<%struct.0>
-  %10 = call %view.i32 @get_BaseView(ptr<%struct.0> %9)
-  %11 = call i32 @ComputeLinearIndex(ptr<%struct.0> %9, i32 %7)
-  %12 = getelementptr i32, ptr %10, i32 %11
-  store i32 %8, ptr %12
+  %7 = phi i32 [ %6, %bb7 ], [ 1, %bb8 ]
+  %8 = call %view.i32 @get_BaseView(ptr<%struct.1> %2)
+  %9 = call i32 @ComputeLinearIndex(ptr<%struct.1> %2, i32 %p0)
+  %10 = getelementptr i32, ptr %8, i32 %9
+  store i32 %7, ptr %10
   ret void
 
 }
@@ -134,4 +132,3 @@ entry:
   ret %view.i32 %1
 
 }
-

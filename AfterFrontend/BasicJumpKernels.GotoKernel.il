@@ -7,12 +7,12 @@ define void @GotoKernel(i32 %p0, %struct.0 %p1, i32 %p2) {
 entry:
   %0 = alloca %struct.0, i32 1
   store %struct.0 %p1, ptr %0
-  %1 = icmp sle i32 %p2, 5
-  %2 = shl i32 %p2, 1
+  %1 = shl i32 %p2, 1
   br label %bb1
 
 bb1:
-  br i1 %1, label %bb3, label %bb2
+  %2 = icmp sle i32 %p2, 5
+  br i1 %2, label %bb3, label %bb2
 
 bb2:
   br label %bb4
@@ -23,7 +23,7 @@ bb3:
 bb4:
   %3 = phi ptr<%struct.0> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
   %4 = phi i32 [ %p0, %bb2 ], [ %p0, %bb3 ]
-  %5 = phi i32 [ 0, %bb2 ], [ %2, %bb3 ]
+  %5 = phi i32 [ 0, %bb2 ], [ %1, %bb3 ]
   %6 = addrspacecast ptr %3 to ptr<%struct.0>
   %7 = call ptr<i32> @get_Item(ptr<%struct.0> %6, i32 %4)
   store i32 %5, ptr %7
@@ -248,4 +248,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

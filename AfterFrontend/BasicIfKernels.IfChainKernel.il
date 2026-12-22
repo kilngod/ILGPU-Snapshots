@@ -7,41 +7,41 @@ define void @IfChainKernel(i32 %p0, %struct.0 %p1, i32 %p2) {
 entry:
   %0 = alloca %struct.0, i32 1
   store %struct.0 %p1, ptr %0
-  %1 = icmp ne i32 %p2, 0
+  %1 = addrspacecast ptr %0 to ptr<%struct.0>
   %2 = addrspacecast ptr %0 to ptr<%struct.0>
-  %3 = icmp ne i32 %p2, 1
+  %3 = addrspacecast ptr %0 to ptr<%struct.0>
   %4 = addrspacecast ptr %0 to ptr<%struct.0>
-  %5 = icmp ne i32 %p2, 2
-  %6 = addrspacecast ptr %0 to ptr<%struct.0>
-  %7 = addrspacecast ptr %0 to ptr<%struct.0>
   br label %bb1
 
 bb1:
-  br i1 %1, label %bb3, label %bb2
+  %5 = icmp ne i32 %p2, 0
+  br i1 %5, label %bb3, label %bb2
 
 bb2:
-  %8 = call ptr<i32> @get_Item(ptr<%struct.0> %2, i32 %p0)
-  store i32 10, ptr %8
+  %6 = call ptr<i32> @get_Item(ptr<%struct.0> %1, i32 %p0)
+  store i32 10, ptr %6
   br label %bb8
 
 bb3:
-  br i1 %3, label %bb5, label %bb4
+  %7 = icmp ne i32 %p2, 1
+  br i1 %7, label %bb5, label %bb4
 
 bb4:
-  %9 = call ptr<i32> @get_Item(ptr<%struct.0> %4, i32 %p0)
-  store i32 20, ptr %9
+  %8 = call ptr<i32> @get_Item(ptr<%struct.0> %2, i32 %p0)
+  store i32 20, ptr %8
   br label %bb8
 
 bb5:
-  br i1 %5, label %bb7, label %bb6
+  %9 = icmp ne i32 %p2, 2
+  br i1 %9, label %bb7, label %bb6
 
 bb6:
-  %10 = call ptr<i32> @get_Item(ptr<%struct.0> %6, i32 %p0)
+  %10 = call ptr<i32> @get_Item(ptr<%struct.0> %3, i32 %p0)
   store i32 30, ptr %10
   br label %bb8
 
 bb7:
-  %11 = call ptr<i32> @get_Item(ptr<%struct.0> %7, i32 %p0)
+  %11 = call ptr<i32> @get_Item(ptr<%struct.0> %4, i32 %p0)
   store i32 40, ptr %11
   br label %bb8
 
@@ -267,4 +267,3 @@ bb1:
   ret %view.i32 %1
 
 }
-

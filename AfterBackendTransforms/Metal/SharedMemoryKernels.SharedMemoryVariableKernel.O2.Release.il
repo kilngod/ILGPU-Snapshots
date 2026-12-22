@@ -10,9 +10,8 @@ entry:
   %2 = addrspacecast ptr @g0 to ptr<i32>
   %3 = getelementptr i32, ptr %2, i32 %0
   %4 = shl i32 %0, 1
-  %5 = icmp sge i32 %0, 32
-  %6 = getelementptr i32, ptr @g0, i32 %0
-  %7 = getelementptr i32, ptr %p1, i32 %p0
+  %5 = getelementptr i32, ptr @g0, i32 %0
+  %6 = getelementptr i32, ptr %p1, i32 %p0
   br i1 %1, label %bb2, label %bb1
 
 bb1:
@@ -21,15 +20,15 @@ bb1:
 
 bb2:
   call void @ilgpu.barrier.group()
-  br i1 %5, label %bb4, label %bb3
+  %7 = icmp sge i32 %0, 32
+  br i1 %7, label %bb4, label %bb3
 
 bb3:
-  %8 = load i32, ptr %6
-  store i32 %8, ptr %7
+  %8 = load i32, ptr %5
+  store i32 %8, ptr %6
   br label %bb4
 
 bb4:
   ret void
 
 }
-
